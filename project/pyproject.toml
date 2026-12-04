@@ -1,0 +1,24 @@
+[project]
+name = "prob-project"
+version = "1.0.0"
+description = "Is model A really better than model B? Two sentiment models on the same sentences, with error bars and a shuffle test."
+requires-python = ">=3.12"
+dependencies = [
+    "datasets>=5.2.0",
+    "jupyterlab>=4.6.6",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "scipy>=1.18.1",
+    "torch>=2.15.0",
+    "transformers>=5.25.0",
+]
+
+# The models run on a laptop's CPU. On Linux and Windows the default PyTorch also brings
+# about 2 GB of GPU libraries, so take the CPU build there; macOS has only one build.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
